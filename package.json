@@ -1,0 +1,31 @@
+{
+  "name": "cancionero",
+  "version": "0.1.0",
+  "description": "Cancionero: busca y compara cifrados, los muestra estilo real book, arma listas, reproduce audio y exporta.",
+  "main": "src/main/main.js",
+  "author": "Cancionero",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/main.test.js && node tests/buscar.test.js && node tests/editor.test.js",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.cancionero.app",
+    "productName": "Cancionero",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "category": "public.app-category.music" }
+  }
+}

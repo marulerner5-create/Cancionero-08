@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' file: blob:; img-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancionero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <b class="brand">Cancionero</b><span id="msg" role="status"></span><span class="grow"></span>
+  <button id="bTema" class="bt" title="Cambia el aspecto de todo el programa (Ctrl+T)">Tema: claro</button>
+  <button id="bFull" class="bt">Pantalla completa</button>
+  <button id="bSet" class="bt">Ajustes y rutas</button>
+</header>
+<div id="body">
+  <nav id="side" aria-label="Menú general">
+    <button class="nv on" data-sec="buscar">Buscador</button>
+    <button class="nv" data-sec="visor">Cifrado y listas</button>
+    <button class="nv" data-sec="export">Exportación</button>
+    <div class="sc">BANCO GENERAL</div><div id="cnt" class="mu pad"></div>
+    <div class="sc">LISTAS</div><div id="sideLists"></div>
+    <div class="sc">ÚLTIMOS CIFRADOS</div><div id="sideRecent"></div>
+  </nav>
+  <main>
+    <section id="sec-buscar">
+      <h2>Buscador</h2>
+      <div class="rw"><input id="qT" class="in grow" placeholder="Canción (puede quedar vacía)" aria-label="Canción"><input id="qA" class="in grow" placeholder="Artista (puede quedar vacío)" aria-label="Artista"><input id="qK" class="in w90" value="orig" aria-label="Tono (orig, Am, Bb…)" title="Tono: orig = el del artista"><button id="bBuscar" class="bt p">Buscar</button><button id="bAbrir" class="bt">Abrir archivo…</button><button id="bImportar" class="bt">Importar varios…</button></div>
+      <div class="rw"><span class="mu">Filtros</span>
+        <label class="ch"><input type="checkbox" id="fSimple"> Acordes simplificados</label>
+        <select id="fLang" class="in" aria-label="Idioma"><option value="auto">Idioma: automático</option><option value="es">Español</option><option value="en">Inglés</option></select>
+        <span class="mu">Fuentes</span>
+        <label class="ch"><input type="checkbox" id="sCc" checked> Cifra Club</label><label class="ch"><input type="checkbox" id="sUg" checked> Ultimate Guitar</label><label class="ch"><input type="checkbox" id="sAw" checked> AcordesWeb</label><label class="ch"><input type="checkbox" id="sLc" checked> La Cuerda</label>
+      </div>
+      <div class="two">
+        <div class="cd"><h3>Fuentes y consenso</h3><div id="infoBox" class="mu pre">Todavía no hay búsqueda.</div><h3>Registro</h3><pre id="logPre" class="log"></pre><button id="bFuentes" class="bt" hidden>Mostrar las páginas leídas (fuentes.txt)</button></div>
+        <div class="cd"><div class="rw" id="tabsB"><button class="ch on" data-m="cifrado">Cifrado</button><button class="ch" data-m="letra+cifrado">Cifrado y letra</button><button class="ch" data-m="letra">Solo letra</button></div>
+          <div id="prevBox" class="sheet">El cifrado aparece acá.</div>
+          <div class="rw"><button id="bGuardarB" class="bt p">Guardar en el banco</button><button id="bGuardarComo" class="bt">Guardar como…</button><button id="bVerB" class="bt">Abrir en el visor</button><button id="bSrcB" class="bt" hidden>Ver fuentes</button><button id="bOtra" class="bt" hidden>No es correcto: buscar en más sitios</button><button id="bDescartar" class="bt">Descartar</button></div></div>
+      </div>
+    </section>
+
+    <section id="sec-visor" hidden>
+      <div class="vis">
+        <aside class="cd" id="lib">
+          <div class="rw"><button class="ch on" data-tab="banco">Banco</button><button class="ch" data-tab="listas">Listas</button><button class="ch" data-tab="expl">Explorador</button></div>
+          <div id="tab-banco"><input id="qLib" class="in full" placeholder="Buscar título, artista o etiqueta…" aria-label="Buscar en el banco">
+            <div class="rw"><label class="ch"><input type="checkbox" id="fFav"> Favoritos</label><select id="fTag" class="in" aria-label="Etiqueta"><option value="">Etiqueta: todas</option></select><select id="fLista" class="in" aria-label="Lista"></select></div>
+            <div id="libList"></div><div class="rw"><button id="bExpFav" class="bt" title="Exporta todos los favoritos">Exportar favoritos</button></div><div class="rw"><button id="bImpFiles" class="bt">Importar archivos…</button><button id="bImpDir" class="bt">Importar carpeta…</button></div></div>
+          <div id="tab-listas" hidden><div class="rw"><select id="selLista" class="in grow" aria-label="Lista"></select><button id="bNuevaLista" class="bt">Nueva</button></div>
+            <div id="listaItems"></div><div class="rw"><button id="bAddLista" class="bt">Añadir canción abierta</button><button id="bExpLista" class="bt">Exportar lista</button><button id="bListaComo" class="bt">Guardar como…</button><button id="bBorrarLista" class="bt">Borrar</button></div></div>
+          <div id="tab-expl" hidden><select id="selDir" class="in full" aria-label="Carpeta"><option value="banco">Banco</option><option value="exportDir">Exportaciones</option><option value="audioDir">Audios</option></select><div id="explList"></div></div>
+        </aside>
+        <div class="mainv">
+          <div class="cd rw" id="toolbar">
+            <button class="ch on" data-vm="cifrado">Cifrado</button><button class="ch" data-vm="letra+cifrado">Cifrado y letra</button><button class="ch" data-vm="letra">Solo letra</button>
+            <select id="selFont" class="in" aria-label="Tipo de letra"></select>
+            <button id="bMenos" class="bt" aria-label="Letra más chica">A−</button><button id="bMas" class="bt" aria-label="Letra más grande">A+</button>
+            <span class="mu">Columnas</span><button class="ch on" data-c="1">1</button><button class="ch" data-c="2">2</button><button class="ch" data-c="3">3</button>
+            <span class="mu">Tono</span><button id="tDn" class="bt" aria-label="Bajar un semitono">−</button><input id="tKey" class="in w70" aria-label="Tono actual" title="Escribí un tono y Enter"><button id="tUp" class="bt" aria-label="Subir un semitono">+</button><span class="mu">Capo</span><button id="cDn" class="bt" aria-label="Capo más bajo">−</button><b id="cVal">0</b><button id="cUp" class="bt" aria-label="Capo más alto">+</button><button id="cSrc" class="bt" hidden></button><span id="cInfo" class="mu"></span><span class="mu">Lista</span><select id="selMover" class="in" aria-label="Mover a lista"></select>
+            <button id="bFav" class="bt" aria-label="Favorito">☆ Favorito</button><button class="bt" id="bSrcV">Ver fuentes</button><button class="bt" id="bEditar">✎ Editar</button><button class="bt" id="bAprobar">Aprobar</button><button id="bGuardar" class="bt p">Guardar</button><button class="bt" id="bCancelar" hidden>Cancelar</button><button id="bComo" class="bt">Guardar como…</button><button id="bEdit" class="bt">Editar texto</button><button id="bPrompter" class="bt">Prompter</button><button id="bExpCur" class="bt">Exportar</button>
+          </div>
+          <div class="cd" id="editor" hidden><div class="two"><label>Cifrado (forma y compases)<textarea id="edText" class="in full tall"></textarea></label><label>Letra, con las partes entre corchetes: [A] [B]…<textarea id="edLetra" class="in full tall"></textarea></label></div><div class="rw"><button id="edOk" class="bt p">Aplicar</button><button id="edNo" class="bt">Cancelar</button></div></div>
+          <div class="cd" id="sheetWrap"><div id="sheet" class="sheet">Elegí una canción del banco o buscala en el Buscador.</div></div>
+          <div class="cd rw" id="tagsBar"><span class="mu">Etiquetas</span><span id="tagChips"></span><input id="tagIn" class="in w140" placeholder="Nueva etiqueta" aria-label="Nueva etiqueta"><button id="tagAdd" class="bt">Añadir</button></div>
+          <div class="two" id="players"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-export" hidden>
+      <h2>Exportación</h2>
+      <div class="three">
+        <div class="cd"><h3>1 · Qué exportar</h3>
+          <label class="ln"><span><input type="radio" name="xSrc" value="cur" checked> Canción abierta</span><span id="xCurName" class="mu"></span></label>
+          <label class="ln"><span><input type="radio" name="xSrc" value="list"> Lista</span><select id="xList" class="in" aria-label="Lista a exportar"></select></label>
+          <label class="ln"><span><input type="radio" name="xSrc" value="fav"> Favoritos</span><span id="xFavN" class="mu"></span></label>
+          <label class="ln"><span><input type="radio" name="xSrc" value="sel"> Selección del banco</span></label><div id="xSel" class="sel"></div><label class="ln"><span><input type="radio" name="xSrc" value="all"> Todo el proyecto (backup)</span><label class="ch"><input type="checkbox" id="xAud"> Con audios</label></label></div>
+        <div class="cd"><h3>2 · Formato (uno o varios)</h3>
+          <div class="rw"><label class="ch"><input type="checkbox" class="xf" value="pdf" checked> PDF</label><label class="ch"><input type="checkbox" class="xf" value="txt"> Texto .txt</label><label class="ch"><input type="checkbox" class="xf" value="cho"> ChordPro .cho</label><label class="ch"><input type="checkbox" class="xf" value="can"> Proyecto .can</label><label class="ch"><input type="checkbox" class="xf" value="cli"> Lista .cli</label></div>
+          <h3>3 · Opciones</h3>
+          <div class="rw"><label>Tono <input id="xTone" class="in w70" placeholder="orig" aria-label="Tono de salida"></label><label>Contenido <select id="xMode" class="in"><option value="cifrado">Cifrado</option><option value="letra+cifrado">Cifrado y letra</option><option value="letra">Solo letra</option></select></label><label>Columnas <select id="xCols" class="in"><option>1</option><option>2</option><option>3</option></select></label><label>Tamaño <input id="xSize" class="in w70" type="number" value="15" min="9" max="30"></label><label>Capo <select id="xCapo" class="in"><option value="sin">Sin capo (tono real)</option><option value="con">Con capo (si la fuente lo trae)</option><option value="ambas">Ambas versiones</option></select></label></div>
+          <h3>4 · Destino</h3><div class="rw"><input id="xDir" class="in grow" aria-label="Carpeta de destino"><button id="xDirBtn" class="bt">Cambiar carpeta…</button></div>
+          <div class="rw"><button id="bExportar" class="bt p">Exportar</button><button id="bRestaurar" class="bt">Restaurar backup…</button></div></div>
+        <div class="cd"><h3>Resultado</h3><div id="xOut" class="mu pre">Todavía no se exportó nada.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="dSet"><form method="dialog"><h3>Ajustes y rutas</h3>
+  <label class="ln">Banco de canciones <span><input id="sBanco" class="in" readonly><button type="button" class="bt" data-pick="banco">Cambiar…</button></span></label>
+  <label class="ln">Carpeta de exportaciones <span><input id="sExp" class="in" readonly><button type="button" class="bt" data-pick="exportDir">Cambiar…</button></span></label>
+  <label class="ln">Carpeta de audios <span><input id="sAud" class="in" readonly><button type="button" class="bt" data-pick="audioDir">Cambiar…</button></span></label>
+  <label class="ln">Tema <select id="sTema" class="in"><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
+  <div class="rw"><button class="bt p" id="sOk" value="ok">Listo</button></div></form></dialog>
+<dialog id="dName"><form method="dialog"><h3 id="nTitle">Nombre</h3><input id="nIn" class="in full" aria-label="Nombre"><div class="rw"><button class="bt p" value="ok">Aceptar</button><button class="bt" value="no">Cancelar</button></div></form></dialog>
+<div id="prompter" hidden><div class="rw"><button id="pClose" class="bt">Cerrar (Esc)</button><button id="pGo" class="bt p">Iniciar</button><label>Velocidad <input id="pSpeed" type="range" min="0" max="10" value="3"></label></div><div id="pText" class="sheet"></div></div>
+<script src="engine.js"></script>
+<script src="api-web.js"></script>
+<script src="editor.js"></script><script src="app.js"></script>
+</body>
+</html>

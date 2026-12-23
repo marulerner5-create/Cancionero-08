@@ -1,0 +1,37 @@
+# Arma el programa para WINDOWS (instalador .exe y versión portable).
+# Se ejecuta solo al subir una etiqueta de versión (por ejemplo v0.1.0) o a mano desde la pestaña "Actions".
+name: build_win
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+      - name: Pruebas
+        run: npm test
+      - name: Armar el programa para Windows
+        run: npm run dist:win
+      - name: Guardar el resultado (se descarga desde la pestaña Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cancionero-windows
+          path: dist/*.exe
+          if-no-files-found: error
+      - name: Publicar en Releases (solo si se subió una etiqueta)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
